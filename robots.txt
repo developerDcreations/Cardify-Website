@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /Cardify-Website/
+
+Sitemap: https://developerDcreations.github.io/Cardify-Website/sitemap.xml
