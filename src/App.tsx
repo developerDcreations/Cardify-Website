@@ -18,6 +18,11 @@ import {
 const APK_URL =
   'https://github.com/developerDcreations/Cardify-Website/releases/download/v1.0.0/app-release.apk'
 
+const CONTACT_EMAIL = 'developerDcreations@gmail.com'
+
+const ASSET = (name: string) =>
+  `${import.meta.env.BASE_URL}screenshots/${name}`
+
 type Feature = {
   icon: typeof BookOpen
   number: string
@@ -72,41 +77,113 @@ const features: Feature[] = [
 
 const screenshots = [
   {
-    src: '/Cardify-Website/screenshots/dashboard.jpg',
+    src: ASSET('dashboard.jpg'),
     title: 'Your learning dashboard',
     detail: 'Collections, search and study shortcuts',
   },
   {
-    src: '/Cardify-Website/screenshots/folder-view.jpg',
+    src: ASSET('folder-view.jpg'),
     title: 'Structured folders',
     detail: 'Track remembered cards and progress',
   },
   {
-    src: '/Cardify-Website/screenshots/create-flashcard.jpg',
+    src: ASSET('create-flashcard.jpg'),
     title: 'Create your cards',
     detail: 'Text and image-based content',
   },
   {
-    src: '/Cardify-Website/screenshots/study-mode.jpg',
+    src: ASSET('study-mode.jpg'),
     title: 'Study Mode',
     detail: 'Flip a card to reveal its answer',
   },
   {
-    src: '/Cardify-Website/screenshots/test-mode.jpg',
+    src: ASSET('test-mode.jpg'),
     title: 'Test Mode',
     detail: 'Practise recall and see your score',
   },
   {
-    src: '/Cardify-Website/screenshots/local-backup.jpg',
+    src: ASSET('local-backup.jpg'),
     title: 'Local backup',
     detail: 'Save and restore your learning data',
   },
   {
-    src: '/Cardify-Website/screenshots/themes.jpg',
+    src: ASSET('themes.jpg'),
     title: 'Choose your theme',
     detail: 'Four themes to suit your preference',
   },
 ]
+
+const pageFeatures = [
+  [
+    'Organised collections',
+    'Create collections and nested folders to organise subjects, topics and cards.',
+  ],
+  [
+    'Text and image flashcards',
+    'Build cards with text or images, with editing tools designed for focused note-making.',
+  ],
+  [
+    'Study Mode',
+    'Reveal the back of each card with a flip and mark cards as remembered as you study.',
+  ],
+  [
+    'Test Mode',
+    'Choose a folder and test length, practise without repeating questions, and review your result.',
+  ],
+  [
+    'Smart Revision',
+    'Bring unremembered cards together from a folder and its descendant folders for another pass.',
+  ],
+  [
+    'Local backup and restore',
+    'Create backups on your device and restore them when needed.',
+  ],
+  [
+    'Four visual themes',
+    'Choose Classic Gold, Midnight Black, Pure White or Ivory Elegance.',
+  ],
+  [
+    'Study history and starred cards',
+    'Revisit previous test records and keep important cards easy to find.',
+  ],
+]
+
+function Brand() {
+  return (
+    <Link className="brand" to="/" aria-label="Cardify home">
+      <span className="brand-mark">C</span>
+      <span>
+        CARDIFY<span className="brand-period">.</span>
+        <small>COLLECT. FLIP. RECALL.</small>
+      </span>
+    </Link>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="section-wrap footer-inner">
+        <Link className="footer-brand" to="/">
+          CARDIFY<span>.</span>
+        </Link>
+
+        <p>Collect. Flip. Recall.</p>
+
+        <div className="footer-links">
+          <Link to="/features">Features</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+          <Link to="/privacy">Privacy</Link>
+        </div>
+
+        <span>
+          © {new Date().getFullYear()} Cardify. All rights reserved.
+        </span>
+      </div>
+    </footer>
+  )
+}
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -119,6 +196,7 @@ function HomePage() {
   ) => {
     event.preventDefault()
     closeMenu()
+
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
@@ -128,18 +206,7 @@ function HomePage() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <Link
-          className="brand"
-          to="/"
-          onClick={closeMenu}
-          aria-label="Cardify home"
-        >
-          <span className="brand-mark">C</span>
-          <span>
-            CARDIFY<span className="brand-period">.</span>
-            <small>COLLECT. FLIP. RECALL.</small>
-          </span>
-        </Link>
+        <Brand />
 
         <button
           className="menu-toggle"
@@ -151,15 +218,28 @@ function HomePage() {
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'}>
+        <nav
+          className={menuOpen ? 'main-nav is-open' : 'main-nav'}
+          aria-label="Main navigation"
+        >
           <Link to="/" onClick={closeMenu}>Home</Link>
           <Link to="/features" onClick={closeMenu}>Features</Link>
-          <a href="#showcase" onClick={(event) => scrollToSection(event, 'showcase')}>
+
+          <a
+            href="#showcase"
+            onClick={(event) => scrollToSection(event, 'showcase')}
+          >
             App preview
           </a>
+
           <Link to="/about" onClick={closeMenu}>About</Link>
           <Link to="/contact" onClick={closeMenu}>Contact</Link>
-          <Link className="nav-cta" to="/download" onClick={closeMenu}>
+
+          <Link
+            className="nav-cta"
+            to="/download"
+            onClick={closeMenu}
+          >
             Get Cardify <ArrowRight size={15} />
           </Link>
         </nav>
@@ -216,14 +296,14 @@ function HomePage() {
 
             <div className="phone-frame phone-back">
               <img
-                src="/Cardify-Website/screenshots/study-mode.jpg"
+                src={ASSET('study-mode.jpg')}
                 alt="Cardify Study Mode showing a flashcard"
               />
             </div>
 
             <div className="phone-frame phone-front">
               <img
-                src="/Cardify-Website/screenshots/dashboard.jpg"
+                src={ASSET('dashboard.jpg')}
                 alt="Cardify home dashboard with collections and study tools"
               />
             </div>
@@ -244,11 +324,13 @@ function HomePage() {
         <section className="section-wrap features-section" id="features">
           <div className="section-heading">
             <div className="eyebrow">A CLEARER WAY TO REVISE</div>
+
             <h2>
               Small cards.
               <br />
               <em>Big learning potential.</em>
             </h2>
+
             <p>
               Everything in Cardify is designed to help you collect, practise
               and revisit what you want to remember.
@@ -265,6 +347,7 @@ function HomePage() {
                     <span>{feature.number}</span>
                     <Icon size={22} strokeWidth={1.6} />
                   </div>
+
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>
                   <div className="feature-rule" />
@@ -279,6 +362,7 @@ function HomePage() {
             <div className="showcase-heading">
               <div>
                 <div className="eyebrow">A LOOK INSIDE CARDIFY</div>
+
                 <h2>
                   Your learning,
                   <br />
@@ -311,6 +395,7 @@ function HomePage() {
                       <h3>{shot.title}</h3>
                       <p>{shot.detail}</p>
                     </div>
+
                     <span>0{index + 1}</span>
                   </div>
                 </article>
@@ -322,6 +407,7 @@ function HomePage() {
         <section className="themes-section section-wrap">
           <div className="themes-copy">
             <div className="eyebrow">MAKE IT YOURS</div>
+
             <h2>
               A study space
               <br />
@@ -344,7 +430,7 @@ function HomePage() {
 
           <div className="themes-image">
             <img
-              src="/Cardify-Website/screenshots/themes.jpg"
+              src={ASSET('themes.jpg')}
               alt="Cardify theme selection showing four available themes"
               loading="lazy"
             />
@@ -357,6 +443,7 @@ function HomePage() {
 
             <div>
               <div className="eyebrow">THE IDEA BEHIND CARDIFY</div>
+
               <h2>
                 Make room for
                 <br />
@@ -400,7 +487,7 @@ function HomePage() {
               <Download size={17} /> Download Cardify APK
             </a>
 
-            <small>Release v1.0.0 · Android · 6.24 MB · Free</small>
+            <small>GitHub release v1.0.0 · Android · 6.24 MB · Free</small>
             <small>No subscriptions or payments required.</small>
           </div>
         </section>
@@ -425,60 +512,10 @@ function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="section-wrap footer-inner">
-          <Link className="footer-brand" to="/">
-            CARDIFY<span>.</span>
-          </Link>
-          <p>Collect. Flip. Recall.</p>
-
-          <div className="footer-links">
-            <Link to="/about">About</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/privacy">Privacy</Link>
-          </div>
-
-          <span>© {new Date().getFullYear()} Cardify. All rights reserved.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
-
-const pageFeatures = [
-  [
-    'Organised collections',
-    'Create collections and nested folders to organise subjects, topics and cards.',
-  ],
-  [
-    'Text and image flashcards',
-    'Build cards with text or images, with editing tools designed for focused note-making.',
-  ],
-  [
-    'Study Mode',
-    'Reveal the back of each card with a flip and mark cards as remembered as you study.',
-  ],
-  [
-    'Test Mode',
-    'Choose a folder and test length, practise without repeating questions, and review your result.',
-  ],
-  [
-    'Smart Revision',
-    'Bring unremembered cards together from a folder and its descendant folders for another pass.',
-  ],
-  [
-    'Local backup and restore',
-    'Create backups on your device and restore them when needed.',
-  ],
-  [
-    'Four visual themes',
-    'Choose Classic Gold, Midnight Black, Pure White or Ivory Elegance.',
-  ],
-  [
-    'Study history and starred cards',
-    'Revisit previous test records and keep important cards easy to find.',
-  ],
-]
 
 function PageFrame({
   eyebrow,
@@ -494,36 +531,34 @@ function PageFrame({
   return (
     <div className="site-shell inner-page">
       <header className="site-header">
-        <Link className="brand" to="/" aria-label="Cardify home">
-          <span className="brand-mark">C</span>
-          <span>
-            CARDIFY<span className="brand-period">.</span>
-            <small>COLLECT. FLIP. RECALL.</small>
-          </span>
-        </Link>
+        <Brand />
 
-        <nav className="page-nav">
+        <nav className="page-nav" aria-label="Page navigation">
           <Link to="/" className={location.pathname === '/' ? 'active' : ''}>
             Home
           </Link>
+
           <Link
             to="/features"
             className={location.pathname === '/features' ? 'active' : ''}
           >
             Features
           </Link>
+
           <Link
             to="/about"
             className={location.pathname === '/about' ? 'active' : ''}
           >
             About
           </Link>
+
           <Link
             to="/contact"
             className={location.pathname === '/contact' ? 'active' : ''}
           >
             Contact
           </Link>
+
           <Link className="nav-cta" to="/download">
             Get Cardify <ArrowRight size={15} />
           </Link>
@@ -539,23 +574,7 @@ function PageFrame({
         <div className="inner-content section-wrap">{children}</div>
       </main>
 
-      <footer className="site-footer">
-        <div className="section-wrap footer-inner">
-          <Link className="footer-brand" to="/">
-            CARDIFY<span>.</span>
-          </Link>
-          <p>Collect. Flip. Recall.</p>
-
-          <div className="footer-links">
-            <Link to="/features">Features</Link>
-            <Link to="/about">About</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/privacy">Privacy</Link>
-          </div>
-
-          <span>© {new Date().getFullYear()} Cardify. All rights reserved.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
@@ -583,17 +602,20 @@ function FeaturesPage() {
 
       <div className="page-image-row">
         <img
-          src="/Cardify-Website/screenshots/study-mode.jpg"
+          src={ASSET('study-mode.jpg')}
           alt="Cardify Study Mode"
+          loading="lazy"
         />
 
         <div>
           <div className="eyebrow">SEE IT IN ACTION</div>
+
           <h2>
             Study one card
             <br />
             <em>at a time.</em>
           </h2>
+
           <p>
             Use the familiar card-flip flow to focus on a prompt, reveal its
             answer and decide whether you have remembered it.
@@ -632,8 +654,9 @@ function AboutPage() {
 
       <div className="about-photo">
         <img
-          src="/Cardify-Website/screenshots/dashboard.jpg"
+          src={ASSET('dashboard.jpg')}
           alt="Cardify app dashboard"
+          loading="lazy"
         />
       </div>
     </PageFrame>
@@ -652,12 +675,22 @@ function ContactPage() {
         </p>
 
         <p>
-          We are preparing the official contact channel for the public release.
-          The correct contact details will be published here before launch.
+          We welcome feedback, suggestions and reports about problems with
+          the Cardify Android application.
+        </p>
+
+        <p>
+          You can contact the developer using the official email address:
+        </p>
+
+        <p>
+          <strong>Email: </strong>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
 
         <p className="muted-note">
-          Please check back when the first public release is announced.
+          Please do not include passwords, sensitive personal information
+          or private backup files in your email.
         </p>
       </div>
     </PageFrame>
@@ -692,8 +725,8 @@ function DownloadPage() {
           <Download size={17} /> Download APK
         </a>
 
-        <small>Release v1.0.0 · Android · 6.24 MB · Free</small>
-        <small>No subscriptions or payments required.</small>
+        <small>GitHub release v1.0.0 · Android · 6.24 MB</small>
+        <small>Free to download. No subscriptions or payments required.</small>
       </div>
     </PageFrame>
   )
@@ -702,44 +735,214 @@ function DownloadPage() {
 function PrivacyPage() {
   return (
     <PageFrame
-      eyebrow="PRIVACY INFORMATION"
+      eyebrow="PRIVACY POLICY"
       title={<>Your learning deserves <em>clear privacy details.</em></>}
     >
       <div className="prose-panel privacy-copy">
         <p className="page-lead">
-          This page is a pre-release privacy information draft. It must be
-          reviewed against the final Android app build and its distribution
-          setup before public launch.
-        </p>
-
-        <h2>Information handled by the app</h2>
-        <p>
-          Cardify includes local flashcard, folder, study and test features,
-          along with local backup and restore functionality. The exact
-          information stored, any diagnostics, permissions, network activity
-          and any third-party services must be confirmed from the final app
-          implementation before this policy is treated as complete.
-        </p>
-
-        <h2>Backups</h2>
-        <p>
-          The app provides local backup and restore features. A backup file
-          may contain learning content and related app data. Keep backup files
-          in a location you trust and share them only with people you intend
-          to.
-        </p>
-
-        <h2>Changes and contact</h2>
-        <p>
-          This draft will be updated with the app's verified data practices,
-          developer contact details and effective date before release. Do not
-          rely on this draft as the final privacy policy.
+          Cardify is designed as an offline-first flashcard application.
+          This policy explains the information handled by the app, how
+          its backup features work and what choices are available to you.
         </p>
 
         <p className="muted-note">
-          Last reviewed: pre-release draft · Effective date: to be added
-          before launch
+          Effective date: 26 December 2026
         </p>
+
+        <h2>1. About Cardify</h2>
+
+        <p>
+          Cardify is an Android flashcard and revision application.
+          The inspected release implementation does not require users
+          to create an account or sign in to use its core learning features.
+        </p>
+
+        <p>
+          For privacy questions, contact the developer at{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+
+        <h2>2. Information stored by the app</h2>
+
+        <p>
+          Information you create or manage in Cardify may include:
+        </p>
+
+        <ul>
+          <li>Folder and collection names.</li>
+          <li>Flashcard content and associated images.</li>
+          <li>Remembered and starred card status.</li>
+          <li>Test results, scores and study history.</li>
+          <li>Your selected application theme.</li>
+          <li>The backup-folder preference selected in the app.</li>
+        </ul>
+
+        <p>
+          The inspected implementation uses a local Room database for
+          learning information and Android application storage for
+          associated files and preferences. Selected flashcard images
+          are saved in the app's private internal storage.
+        </p>
+
+        <h2>3. Internet access and analytics</h2>
+
+        <p>
+          The inspected release manifest does not declare the Android
+          INTERNET permission. The inspected application dependencies
+          did not include analytics, advertising or crash-reporting
+          SDKs.
+        </p>
+
+        <p>
+          The inspected application source does not implement a Cardify
+          account service or remote learning-content synchronisation
+          feature.
+        </p>
+
+        <p>
+          This describes the inspected release implementation. Android,
+          the device manufacturer and services configured on your device
+          may independently process information through operating-system
+          features such as device backup.
+        </p>
+
+        <h2>4. Images and file access</h2>
+
+        <p>
+          When you add an image to a flashcard, Android provides a
+          file-selection interface through which you choose the image.
+          Cardify saves a copy in its private application storage.
+        </p>
+
+        <p>
+          The inspected release uses Android's document and content
+          selection mechanisms rather than requesting broad storage
+          access through the main application manifest.
+        </p>
+
+        <h2>5. Cardify backup and restoration</h2>
+
+        <p>
+          Cardify provides manual and scheduled automatic backup
+          functionality. You choose the destination folder through
+          Android's folder-selection interface.
+        </p>
+
+        <p>
+          A Cardify backup ZIP archive contains a database snapshot
+          and associated flashcard images. It may therefore contain
+          your folders, cards, learning status and test history.
+        </p>
+
+        <p>
+          The app uses SHA-256 checksums to help verify backup
+          integrity. A checksum is not encryption and does not
+          password-protect the backup archive.
+        </p>
+
+        <p>
+          Keep backup files in a location you trust. Anyone who can
+          access an unprotected backup file may be able to access
+          its contents.
+        </p>
+
+        <p>
+          If you independently choose a cloud-storage folder as the
+          backup destination, that storage provider may process the
+          files under its own privacy policy and terms.
+        </p>
+
+        <h2>6. Android system backup</h2>
+
+        <p>
+          Cardify's inspected application manifest permits Android's
+          application backup feature. Depending on your Android version,
+          device configuration and backup settings, Android may include
+          eligible application databases, internal files and preferences
+          in system-managed backups or device transfers.
+        </p>
+
+        <p>
+          Android system backup is separate from Cardify's own ZIP
+          backup feature. Its availability, destination, retention
+          and restoration behaviour are controlled by Android and
+          the backup service configured on your device.
+        </p>
+
+        <p>
+          Review your device's backup settings to understand and
+          manage the system backup options available to you.
+        </p>
+
+        <h2>7. Data sharing and third-party services</h2>
+
+        <p>
+          The inspected Cardify release does not implement an
+          application-level process for uploading your flashcards
+          or study history to a Cardify server.
+        </p>
+
+        <p>
+          Android system services and any storage provider you
+          independently choose for backup files operate separately
+          from Cardify and are subject to their own privacy practices.
+        </p>
+
+        <h2>8. Data retention and deletion</h2>
+
+        <p>
+          You can manage your learning content using the deletion
+          and editing features available within the app.
+        </p>
+
+        <p>
+          Backup archives saved outside the app are separate files.
+          Deleting a card, folder or other information from the app
+          does not automatically delete copies that may already
+          exist in previously created backup archives.
+        </p>
+
+        <p>
+          Android-managed backups may also have separate retention
+          and deletion behaviour. Removing the app should not be
+          treated as a guarantee that every independently stored
+          backup copy has been deleted.
+        </p>
+
+        <h2>9. Children's privacy</h2>
+
+        <p>
+          Cardify's inspected core functionality does not require
+          account registration. Users should avoid entering sensitive
+          personal information into flashcards or sharing backup
+          archives containing such information.
+        </p>
+
+        <h2>10. Changes to this policy</h2>
+
+        <p>
+          This policy may be updated when Cardify's features,
+          distribution arrangements or data practices change.
+          The latest version will be published on this page.
+        </p>
+
+        <h2>11. Contact</h2>
+
+        <p>
+          For privacy questions, concerns or requests, contact
+          the Cardify developer:
+        </p>
+
+        <p>
+          <strong>Email: </strong>
+          <a href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+
+        <div className="signature">
+          Cardify — Collect. Flip. Recall.
+        </div>
       </div>
     </PageFrame>
   )
